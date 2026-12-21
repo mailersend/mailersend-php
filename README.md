@@ -1441,7 +1441,8 @@ use MailerSend\Helpers\Builder\TokenParams;
 $mailersend = new MailerSend();
 
 $mailersend->token->create(
-    new TokenParams('token name', 'domainId', TokenParams::ALL_SCOPES, '2027-01-31')
+    (new TokenParams('token name', 'domainId', TokenParams::ALL_SCOPES))
+        ->setExpiresAt('2027-01-31')
 );
 ```
 
