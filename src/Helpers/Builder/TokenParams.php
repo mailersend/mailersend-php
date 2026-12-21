@@ -13,6 +13,7 @@ class TokenParams implements Arrayable, JsonSerializable
     private string $name;
     private ?string $domainId;
     private array $scopes;
+    private ?string $expiresAt;
 
     public const EMAIL_FULL = 'email_full';
     public const DOMAINS_READ = 'domains_read';
@@ -77,13 +78,15 @@ class TokenParams implements Arrayable, JsonSerializable
      * @param string $name
      * @param string|null $domainId
      * @param array $scopes
+     * @param string|null $expiresAt
      * @throws MailerSendAssertException
      */
-    public function __construct(string $name, ?string $domainId, array $scopes)
+    public function __construct(string $name, ?string $domainId, array $scopes, ?string $expiresAt = null)
     {
         $this->setName($name)
             ->setDomainId($domainId)
-            ->setScopes($scopes);
+            ->setScopes($scopes)
+            ->setExpiresAt($expiresAt);
     }
 
     /**
@@ -149,6 +152,28 @@ class TokenParams implements Arrayable, JsonSerializable
     }
 
     /**
+     * @return string|null
+     */
+    public function getExpiresAt(): ?string
+    {
+        return $this->expiresAt;
+    }
+
+    /**
+     * The date the token expires, as YYYY-MM-DD. The token works until the end of that day (UTC).
+     * Null for a token that does not expire.
+     *
+     * @param string|null $expiresAt
+     * @return TokenParams
+     */
+    public function setExpiresAt(?string $expiresAt): TokenParams
+    {
+        $this->expiresAt = $expiresAt;
+
+        return $this;
+    }
+
+    /**
      * @return array
      */
     public function toArray(): array
@@ -157,6 +182,7 @@ class TokenParams implements Arrayable, JsonSerializable
             'name' => $this->getName(),
             'domain_id' => $this->getDomainId(),
             'scopes' => $this->getScopes(),
+            'expires_at' => $this->getExpiresAt(),
         ]);
     }
 

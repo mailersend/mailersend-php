@@ -63,6 +63,7 @@ class Token extends AbstractEndpoint
                     'name' => $tokenParams->getName(),
                     'domain_id' => $tokenParams->getDomainId(),
                     'scopes' => $tokenParams->getScopes(),
+                    'expires_at' => $tokenParams->getExpiresAt(),
                 ],
             ),
         );

@@ -150,6 +150,30 @@ class TokenTest extends TestCase
         $this->assertBodyExcludes(['domain_id'], $body);
     }
 
+    public function test_create_token_with_expires_at(): void
+    {
+        $this->addSuccessResponse();
+
+        $this->token->create(
+            new TokenParams('token name', null, TokenParams::ALL_SCOPES, '2027-01-31')
+        );
+
+        $body = $this->assertRequest('POST', '/v1/token');
+
+        self::assertSame('2027-01-31', Arr::get($body, 'expires_at'));
+    }
+
+    public function test_create_token_without_expires_at_excludes_it_from_body(): void
+    {
+        $this->addSuccessResponse();
+
+        $this->token->create($this->validTokenParams());
+
+        $body = $this->assertRequest('POST', '/v1/token');
+
+        $this->assertBodyExcludes(['expires_at'], $body);
+    }
+
     /**
      * @dataProvider invalidCreateParamsProvider
      */

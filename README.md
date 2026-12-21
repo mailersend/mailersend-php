@@ -1432,6 +1432,19 @@ $response = $mailersend->token->create(
 echo $response['body']['data']['accessToken'];
 ```
 
+To create a token that expires, pass the date as `YYYY-MM-DD`. The token works until the end of that day (UTC):
+
+```php
+use MailerSend\MailerSend;
+use MailerSend\Helpers\Builder\TokenParams;
+
+$mailersend = new MailerSend();
+
+$mailersend->token->create(
+    new TokenParams('token name', 'domainId', TokenParams::ALL_SCOPES, '2027-01-31')
+);
+```
+
 <a name="change-a-token-name"></a>
 
 ### Change a token name
