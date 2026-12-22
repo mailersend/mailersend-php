@@ -8,6 +8,15 @@ use PHPUnit\Framework\TestCase;
 
 class TokenParamsTest extends TestCase
 {
+    public function test_to_array_includes_expires_at_only_when_set(): void
+    {
+        $params = new TokenParams('My Token', null, [TokenParams::EMAIL_FULL]);
+        self::assertArrayNotHasKey('expires_at', $params->toArray());
+
+        $params->setExpiresAt('2027-01-31');
+        self::assertSame('2027-01-31', $params->toArray()['expires_at']);
+    }
+
     public function test_rejects_invalid_scopes(): void
     {
         $this->expectException(MailerSendAssertException::class);
